@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+5swVnu5zltN0LVJoltLu5RrmQujSqZi4YQTY0sRwaM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com https://drive.google.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; frame-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hUOlYIWpOtez7LX6jTbvjqUEr0Uc+OyIWlsmQG//MBU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com https://drive.google.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; frame-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#151b24">
 <title>Condiciones de licencia · Portal SSTA</title>
 <meta name="description" content="Gestión de seguridad y salud en el trabajo (SG-SST): preoperacionales, reportes, inspecciones, permisos y más, desde el celular.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Condiciones de uso · Portal SSTA">
+<meta property="og:title" content="Condiciones de licencia · Portal SSTA">
 <meta property="og:description" content="Gestión de seguridad y salud en el trabajo (SG-SST): preoperacionales, reportes, inspecciones, permisos y más, desde el celular.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
@@ -38,6 +38,7 @@
     <h2>5. Responsabilidad</h2><p>El portal ayuda a cumplir el SG-SST, pero no reemplaza el criterio del responsable de SST, de la ARL ni de las autoridades. La empresa revisa que la información, los formatos y las normas apliquen a su actividad. El proveedor responde por el funcionamiento del software según lo contratado y hasta el valor pagado en el último año.</p>
     <h2>6. Uso prohibido</h2><p>Quitar o falsear la licencia, usar el portal para otra empresa distinta de la licenciada, o copiarlo para venderlo.</p>
     <h2>7. Renovación</h2><p>La licencia se renueva por el periodo acordado. El proveedor entrega un nuevo texto de licencia que el administrador pega en Configurar empresa.</p>
+    <h2>8. Quién licencia y ley aplicable</h2><p id="licQuien">El portal lo licencia el proveedor que entregó la licencia a la empresa. Se rige por las leyes de Colombia.</p>
   </div>
 </main>
 <script src="dialogo.js"></script>
@@ -47,6 +48,6 @@
 <script src="common.js"></script>
 <script src="iconos-emoji.js"></script>
 <script src="licencia.js"></script>
-<script>(async()=>{const e=await Licencia.revisar(),a=e.datos||{},i=document.getElementById("estadoLic"),n={sin:"Esta empresa no tiene licencia registrada.",invalida:"La licencia registrada no es válida.",vencida:"Licencia vencida el "+(a.hasta||"")+".","por-vencer":"Licencia vigente hasta el "+(a.hasta||"")+" (vence pronto).",vigente:"Licencia vigente hasta el "+(a.hasta||"")+".","sin-llave":"Licencia registrada (sin verificar en esta versión)."}[e.estado];i.innerHTML="<h2>Estado</h2><p>"+esc(n)+"</p>"+(a.empresa?"<p>"+esc(a.empresa)+(a.nit?" · NIT "+esc(a.nit):"")+(a.plan?" · "+esc(a.plan):"")+"</p>":"")})();</script>
+<script>(()=>{const e="undefined"!=typeof MultiEmpresa&&MultiEmpresa.activo&&MultiEmpresa.proveedor||EMPRESA.licenciante||null,i=document.getElementById("licQuien");e&&e.nombre&&(i.textContent="Licencia: "+e.nombre+(e.nit?" (NIT "+e.nit+")":"")+(e.ciudad?", con domicilio en "+e.ciudad:"")+". Se rige por las leyes de Colombia"+(e.ciudad?" y cualquier diferencia se resuelve ante los jueces de "+e.ciudad:"")+".")})(),(async()=>{const e=await Licencia.revisar(),i=e.datos||{},a=document.getElementById("estadoLic"),n={sin:"Esta empresa no tiene licencia registrada.",invalida:"La licencia registrada no es válida.",vencida:"Licencia vencida el "+(i.hasta||"")+".","por-vencer":"Licencia vigente hasta el "+(i.hasta||"")+" (vence pronto).",vigente:"Licencia vigente hasta el "+(i.hasta||"")+".","sin-llave":"Licencia registrada (sin verificar en esta versión)."}[e.estado];a.innerHTML="<h2>Estado</h2><p>"+esc(n)+"</p>"+(i.empresa?"<p>"+esc(i.empresa)+(i.nit?" · NIT "+esc(i.nit):"")+(i.plan?" · "+esc(i.plan):"")+"</p>":"")})();</script>
 </body>
 </html>
